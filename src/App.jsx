@@ -1,27 +1,19 @@
 import { useState, useRef, useEffect } from 'react';
 import { motion, useInView, AnimatePresence } from 'framer-motion';
 import {
-  Menu, X, Globe, Building, ShoppingCart, Code, Search, Wrench,
-  MessageCircle, Phone, Mail, ChevronDown, ChevronUp, ArrowUp,
-  CheckCircle, Palette, FileCheck, Rocket, AlertTriangle, Users,
-  TrendingUp, Smartphone, ExternalLink, Star, Clock, Shield,
+  Menu, X, MessageCircle, Mail, ChevronDown, ChevronUp, ArrowUp,
+  CheckCircle, ExternalLink, ArrowRight, Minus,
 } from 'lucide-react';
 
 const WA_LINK = 'https://wa.me/355XXXXXXXXX';
 const EMAIL = 'ulger.boja@outlook.com';
 
-// ─── Scroll-reveal wrapper ───
 function S({ children, className = '', delay = 0 }) {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: '-60px' });
+  const inView = useInView(ref, { once: true, margin: '-40px' });
   return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 30 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.6, delay }}
-      className={className}
-    >
+    <motion.div ref={ref} initial={{ opacity: 0, y: 20 }} animate={inView ? { opacity: 1, y: 0 } : {}}
+      transition={{ duration: 0.5, delay }} className={className}>
       {children}
     </motion.div>
   );
@@ -31,65 +23,39 @@ function S({ children, className = '', delay = 0 }) {
 function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-
   useEffect(() => {
     const h = () => setScrolled(window.scrollY > 40);
     window.addEventListener('scroll', h);
     return () => window.removeEventListener('scroll', h);
   }, []);
-
-  const scroll = (id) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-    setOpen(false);
-  };
-
+  const scroll = (id) => { document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }); setOpen(false); };
   const links = [
-    { id: 'portfolio', label: 'Punët' },
-    { id: 'services', label: 'Shërbimet' },
+    { id: 'work', label: 'Punët' },
     { id: 'pricing', label: 'Çmimet' },
-    { id: 'faq', label: 'FAQ' },
+    { id: 'faq', label: 'Pyetje' },
   ];
 
   return (
-    <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'bg-navy/95 backdrop-blur-xl shadow-lg shadow-black/20' : 'bg-transparent'}`}>
-      <div className="max-w-6xl mx-auto px-5 flex items-center justify-between h-16">
-        <button onClick={() => scroll('hero')} className="text-xl font-bold tracking-tight">
-          <span className="text-blue">Web</span>Faqe
-        </button>
-
-        <nav className="hidden md:flex items-center gap-6">
+    <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'bg-[#0a0f1a]/95 backdrop-blur-xl border-b border-white/5' : ''}`}>
+      <div className="max-w-5xl mx-auto px-5 flex items-center justify-between h-14">
+        <button onClick={() => scroll('top')} className="text-lg font-semibold tracking-tight text-white/90">webfaqe</button>
+        <nav className="hidden md:flex items-center gap-8">
           {links.map(l => (
-            <button key={l.id} onClick={() => scroll(l.id)} className="text-sm text-slate-300 hover:text-white transition-colors">
-              {l.label}
-            </button>
+            <button key={l.id} onClick={() => scroll(l.id)} className="text-[13px] text-white/40 hover:text-white/80 transition-colors">{l.label}</button>
           ))}
           <a href={WA_LINK} target="_blank" rel="noopener noreferrer"
-            className="flex items-center gap-2 bg-green-wa hover:bg-green-wa-dark text-white text-sm font-medium px-4 py-2 rounded-xl transition-colors">
-            <MessageCircle size={16} /> Kontaktoni
-          </a>
+            className="text-[13px] text-emerald-400 hover:text-emerald-300 transition-colors">Kontakt</a>
         </nav>
-
-        <button onClick={() => setOpen(!open)} className="md:hidden text-white">
-          {open ? <X size={24} /> : <Menu size={24} />}
-        </button>
+        <button onClick={() => setOpen(!open)} className="md:hidden text-white/60">{open ? <X size={20} /> : <Menu size={20} />}</button>
       </div>
-
       <AnimatePresence>
         {open && (
           <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-navy-800/98 backdrop-blur-xl border-t border-white/5 overflow-hidden">
+            className="md:hidden bg-[#0a0f1a] border-t border-white/5 overflow-hidden">
             {links.map(l => (
-              <button key={l.id} onClick={() => scroll(l.id)}
-                className="block w-full text-left px-5 py-3.5 text-slate-300 hover:text-white hover:bg-white/5 transition-colors text-sm">
-                {l.label}
-              </button>
+              <button key={l.id} onClick={() => scroll(l.id)} className="block w-full text-left px-5 py-3 text-white/50 hover:text-white text-sm">{l.label}</button>
             ))}
-            <div className="px-5 py-3">
-              <a href={WA_LINK} target="_blank" rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 bg-green-wa text-white text-sm font-medium px-4 py-2.5 rounded-xl w-full">
-                <MessageCircle size={16} /> Kontaktoni në WhatsApp
-              </a>
-            </div>
+            <a href={WA_LINK} target="_blank" rel="noopener noreferrer" className="block px-5 py-3 text-emerald-400 text-sm">Kontakt</a>
           </motion.div>
         )}
       </AnimatePresence>
@@ -100,127 +66,95 @@ function Navbar() {
 // ─── Hero ───
 function Hero() {
   return (
-    <section id="hero" className="relative min-h-screen flex items-center pt-16 overflow-hidden">
-      {/* Background gradient */}
-      <div className="absolute inset-0 bg-gradient-to-br from-navy via-navy-800 to-navy" />
-      <div className="absolute top-20 right-0 w-[500px] h-[500px] bg-blue/8 rounded-full blur-3xl" />
-      <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-blue/5 rounded-full blur-3xl" />
-
-      <div className="relative max-w-6xl mx-auto px-5 py-20 md:py-0">
-        <motion.div initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}
-          className="max-w-2xl">
-          <div className="inline-flex items-center gap-2 bg-blue/10 border border-blue/20 text-blue-light text-xs font-medium px-3 py-1.5 rounded-full mb-6">
-            <Star size={12} /> Faqe profesionale nga 150€
-          </div>
-          <h1 className="text-4xl md:text-6xl font-bold leading-tight mb-5">
-            Faqja e internetit që biznesi yt{' '}
-            <span className="text-blue">meriton</span>
+    <section id="top" className="min-h-[90vh] flex items-end md:items-center pt-14 pb-16 md:pb-0">
+      <div className="max-w-5xl mx-auto px-5 w-full">
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1 }}>
+          <p className="text-white/30 text-sm mb-6 tracking-wide">Freelance Web Developer / Tiranë</p>
+          <h1 className="text-[clamp(2rem,6vw,4.5rem)] font-bold leading-[1.1] mb-6 max-w-3xl">
+            Biznesi yt meriton<br />
+            <span className="text-white/20">një faqe interneti</span><br />
+            <span className="text-white/20">që </span>funksionon.
           </h1>
-          <p className="text-lg md:text-xl text-slate-400 leading-relaxed mb-8 max-w-xl">
-            Faqe moderne, të shpejta dhe profesionale — gati brenda 3 ditëve.
-            Pa kosto hostimi. Pa komplikime.
+          <p className="text-white/40 text-lg md:text-xl max-w-lg mb-10 leading-relaxed">
+            Jo template WordPress. Jo faqe e bukur që nuk hapet në telefon.
+            Faqe të shpejta, moderne, që sjellin klientë.
           </p>
-          <div className="flex flex-col sm:flex-row gap-3">
+          <div className="flex flex-wrap gap-3 items-center">
             <a href={WA_LINK} target="_blank" rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 bg-green-wa hover:bg-green-wa-dark text-white font-semibold px-6 py-3.5 rounded-xl transition-all hover:scale-[1.02] shadow-lg shadow-green-wa/20">
-              <MessageCircle size={20} /> Na kontaktoni në WhatsApp
+              className="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-white text-sm font-medium px-5 py-3 rounded-lg transition-all">
+              <MessageCircle size={16} /> Shkruaj në WhatsApp
             </a>
-            <button onClick={() => document.getElementById('pricing')?.scrollIntoView({ behavior: 'smooth' })}
-              className="flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 border border-white/10 text-white font-medium px-6 py-3.5 rounded-xl transition-all">
-              Shiko çmimet <ChevronDown size={18} />
+            <button onClick={() => document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' })}
+              className="text-sm text-white/30 hover:text-white/60 transition-colors flex items-center gap-1">
+              Shiko punët <ArrowDown />
             </button>
           </div>
+        </motion.div>
 
-          {/* Trust badges */}
-          <div className="flex flex-wrap gap-5 mt-10 text-sm text-slate-500">
-            <span className="flex items-center gap-1.5"><Clock size={14} /> 2-3 ditë dërgesë</span>
-            <span className="flex items-center gap-1.5"><Shield size={14} /> Hostim falas</span>
-            <span className="flex items-center gap-1.5"><Smartphone size={14} /> 100% responsive</span>
-          </div>
+        {/* Scrolling stats line — casual, not corporate */}
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5, duration: 0.8 }}
+          className="mt-16 md:mt-24 flex flex-wrap gap-x-8 gap-y-2 text-[13px] text-white/20 border-t border-white/5 pt-6">
+          <span>Nga <span className="text-white/50">150€</span></span>
+          <span>Dërgesë <span className="text-white/50">2-7 ditë</span></span>
+          <span>Hostim <span className="text-white/50">falas</span></span>
+          <span><span className="text-white/50">10+</span> faqe të publikuara</span>
         </motion.div>
       </div>
     </section>
   );
 }
 
-// ─── Problems ───
-function Problems() {
-  const items = [
-    { icon: Search, title: 'Nuk ju gjejnë në Google', desc: 'Klientët ju kërkojnë në Google dhe nuk ju gjejnë. Pa faqe interneti, biznesi juaj nuk ekziston online.' },
-    { icon: TrendingUp, title: 'Konkurrenca ju kalon', desc: 'Konkurrenca ka faqe interneti profesionale — ju ende jo. Klientët zgjedhin atë që duket më serioz.' },
-    { icon: Smartphone, title: 'Instagram nuk mjafton', desc: 'Faqja në Instagram nuk mjafton më. Klientët duan informacion të shpejtë — menu, orare, çmime, lokacion.' },
-    { icon: Users, title: 'Klientët e huaj humbasin', desc: 'Turistët dhe klientët e huaj nuk dinë si t\'ju kontaktojnë. Një faqe dygjuhëshe zgjidh këtë problem.' },
-  ];
-
-  return (
-    <section className="py-20 md:py-28 bg-navy-800/50">
-      <div className="max-w-6xl mx-auto px-5">
-        <S><h2 className="text-3xl md:text-4xl font-bold text-center mb-4">Biznesi yt ka nevojë për faqe interneti</h2></S>
-        <S delay={0.1}><p className="text-slate-400 text-center max-w-2xl mx-auto mb-12">Në 2026, bizneset pa prezencë online humbasin klientë çdo ditë.</p></S>
-        <div className="grid md:grid-cols-2 gap-5">
-          {items.map((item, i) => (
-            <S key={i} delay={i * 0.1}>
-              <div className="bg-white/[0.03] border border-white/5 rounded-2xl p-6 hover:border-blue/20 transition-colors">
-                <div className="w-10 h-10 bg-blue/10 rounded-xl flex items-center justify-center mb-4">
-                  <item.icon size={20} className="text-blue" />
-                </div>
-                <h3 className="text-lg font-semibold mb-2">{item.title}</h3>
-                <p className="text-slate-400 text-sm leading-relaxed">{item.desc}</p>
-              </div>
-            </S>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
+function ArrowDown() {
+  return <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>;
 }
 
-// ─── Portfolio ───
-function Portfolio() {
+// ─── Work / Portfolio ───
+function Work() {
   const projects = [
     {
       title: "Bora's Wood Shop",
-      desc: 'Dyqan lodërash druri — faqe landing me katalog produktesh, video dhe formular porosie.',
-      tag: 'Dyqan',
+      desc: 'Dyqan lodërash druri. Katalog produktesh, video, formular porosie. Gjithçka në shqip.',
       url: 'https://boras-wood-shop.pages.dev',
-      gradient: 'from-amber-900/40 to-orange-900/40',
+      type: 'Dyqan',
     },
     {
       title: 'Kafe OpenClaw',
-      desc: 'Kafe në Tiranë — menu, galeri, recensione dhe harta me lokacion.',
-      tag: 'Restorant / Kafe',
+      desc: 'Menu interaktive, galeri, recensione, harta. Dizajn i ngrohtë me ngjyra kafeje.',
       url: 'https://kafe-openclaw.pages.dev',
-      gradient: 'from-stone-800/60 to-amber-900/40',
+      type: 'Kafe',
     },
     {
       title: 'Gentonela Buzo',
-      desc: 'Portofol artisti — galeri pikturash, biografi, testimoniale dhe kontakt.',
-      tag: 'Portofol',
+      desc: 'Portofol piktoreje. Galeri me lightbox, biografi dygjuhëshe, testimoniale.',
       url: 'https://gentonela-buzo.pages.dev',
-      gradient: 'from-yellow-900/30 to-stone-900/50',
+      type: 'Portofol',
     },
   ];
 
   return (
-    <section id="portfolio" className="py-20 md:py-28">
-      <div className="max-w-6xl mx-auto px-5">
-        <S><h2 className="text-3xl md:text-4xl font-bold text-center mb-4">Punë të mëparshme</h2></S>
-        <S delay={0.1}><p className="text-slate-400 text-center max-w-xl mx-auto mb-12">Faqe reale, të publikuara dhe funksionale — jo thjesht mockup.</p></S>
-        <div className="grid md:grid-cols-3 gap-5">
+    <section id="work" className="py-20 md:py-32">
+      <div className="max-w-5xl mx-auto px-5">
+        <S>
+          <p className="text-white/20 text-xs tracking-widest uppercase mb-3">Punë të mëparshme</p>
+          <h2 className="text-2xl md:text-3xl font-bold mb-3">Faqe reale, jo mockup.</h2>
+          <p className="text-white/35 max-w-md mb-12">Këto janë faqe live që funksionojnë tani. Klikoni dhe shikoni vetë.</p>
+        </S>
+
+        <div className="space-y-4">
           {projects.map((p, i) => (
-            <S key={i} delay={i * 0.1}>
+            <S key={i} delay={i * 0.08}>
               <a href={p.url} target="_blank" rel="noopener noreferrer"
-                className="group block bg-white/[0.03] border border-white/5 rounded-2xl overflow-hidden hover:border-blue/20 transition-all hover:translate-y-[-2px]">
-                <div className={`h-48 bg-gradient-to-br ${p.gradient} flex items-center justify-center relative`}>
-                  <span className="text-white/30 text-sm font-medium">{p.url.replace('https://', '')}</span>
-                  <div className="absolute top-3 right-3 w-8 h-8 bg-white/10 rounded-lg flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                    <ExternalLink size={14} className="text-white" />
+                className="group flex flex-col md:flex-row md:items-center justify-between gap-3 md:gap-6 p-5 md:p-6 rounded-xl border border-white/[0.04] hover:border-white/10 bg-white/[0.015] hover:bg-white/[0.03] transition-all">
+                <div className="flex-1">
+                  <div className="flex items-center gap-3 mb-1.5">
+                    <h3 className="font-semibold text-white/90">{p.title}</h3>
+                    <span className="text-[11px] text-white/20 border border-white/10 px-2 py-0.5 rounded-full">{p.type}</span>
                   </div>
+                  <p className="text-sm text-white/35 leading-relaxed">{p.desc}</p>
                 </div>
-                <div className="p-5">
-                  <span className="text-xs text-blue font-medium bg-blue/10 px-2.5 py-1 rounded-full">{p.tag}</span>
-                  <h3 className="text-lg font-semibold mt-3 mb-2">{p.title}</h3>
-                  <p className="text-slate-400 text-sm leading-relaxed">{p.desc}</p>
+                <div className="flex items-center gap-2 text-sm text-white/20 group-hover:text-white/50 transition-colors shrink-0">
+                  <span className="hidden md:inline text-xs">{p.url.replace('https://', '')}</span>
+                  <ExternalLink size={14} />
                 </div>
               </a>
             </S>
@@ -231,160 +165,156 @@ function Portfolio() {
   );
 }
 
-// ─── Services ───
-function Services() {
-  const items = [
-    { icon: Globe, title: 'Faqe Landing', desc: 'Faqe njëfaqëshe elegante që prezanton biznesin tuaj — perfekte për restorante, sallone dhe klinika.' },
-    { icon: Building, title: 'Faqe Biznesi', desc: 'Faqe me shumë seksione — rreth nesh, shërbime, galeri, kontakt. E plotë dhe profesionale.' },
-    { icon: ShoppingCart, title: 'Dyqan Online', desc: 'Shisni produktet tuaja online me katalog, shportë dhe sistem porosie.' },
-    { icon: Code, title: 'Aplikacione Web', desc: 'Aplikacione të personalizuara me panel administrimi, databazë dhe funksionalitet të avancuar.' },
-    { icon: Search, title: 'SEO & Google', desc: 'Optimizim për motorët e kërkimit dhe konfigurim i Google Business për tu gjetur lehtë.' },
-    { icon: Wrench, title: 'Mirëmbajtje', desc: 'Ndryshime, përditësime dhe suport teknik çdo muaj. Ju fokusoheni tek biznesi.' },
-  ];
-
+// ─── Why section — conversational, not bullet points ───
+function Why() {
   return (
-    <section id="services" className="py-20 md:py-28 bg-navy-800/50">
-      <div className="max-w-6xl mx-auto px-5">
-        <S><h2 className="text-3xl md:text-4xl font-bold text-center mb-4">Çfarë ofrojmë</h2></S>
-        <S delay={0.1}><p className="text-slate-400 text-center max-w-xl mx-auto mb-12">Gjithçka që biznesi juaj ka nevojë për prezencë online profesionale.</p></S>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {items.map((item, i) => (
-            <S key={i} delay={i * 0.08}>
-              <div className="bg-white/[0.03] border border-white/5 rounded-2xl p-6 hover:border-blue/20 transition-colors">
-                <div className="w-10 h-10 bg-blue/10 rounded-xl flex items-center justify-center mb-4">
-                  <item.icon size={20} className="text-blue" />
+    <section className="py-20 md:py-32 border-t border-white/[0.03]">
+      <div className="max-w-5xl mx-auto px-5">
+        <div className="grid md:grid-cols-2 gap-12 md:gap-20">
+          <S>
+            <p className="text-white/20 text-xs tracking-widest uppercase mb-3">Pse një faqe interneti?</p>
+            <h2 className="text-2xl md:text-3xl font-bold mb-6 leading-tight">
+              Klientët tuaj ju kërkojnë në Google.<br />
+              <span className="text-white/25">A ju gjejnë?</span>
+            </h2>
+            <div className="space-y-4 text-[15px] text-white/40 leading-relaxed">
+              <p>Në 2026, faqja në Instagram nuk mjafton. Klientët, sidomos të huajt, duan të shohin menu, çmime, orare, lokacion — në një vend.</p>
+              <p>Konkurrenca juaj tashmë ka faqe. Çdo ditë pa faqe interneti është ditë ku klientët shkojnë diku tjetër.</p>
+              <p>Unë i bëj faqe biznese të vogla. <span className="text-white/60">Shpejt, lirë, pa komplikime.</span></p>
+            </div>
+          </S>
+          <S delay={0.15}>
+            <div className="space-y-5 md:mt-16">
+              {[
+                ['Hostimi?', 'Falas. Cloudflare, pa kosto mujore.'],
+                ['Sa kushton?', 'Faqe landing nga 150€. Faqe e plotë nga 300€.'],
+                ['Sa kohë?', 'Landing page: 2-3 ditë. Faqe biznesi: ~1 javë.'],
+                ['WordPress?', 'Jo. Kod i pastër, i shpejtë, pa plugin që prishen.'],
+              ].map(([q, a], i) => (
+                <div key={i} className="border-l-2 border-white/[0.06] pl-4">
+                  <p className="text-sm text-white/50 font-medium">{q}</p>
+                  <p className="text-sm text-white/25 mt-0.5">{a}</p>
                 </div>
-                <h3 className="font-semibold mb-2">{item.title}</h3>
-                <p className="text-slate-400 text-sm leading-relaxed">{item.desc}</p>
-              </div>
-            </S>
-          ))}
+              ))}
+            </div>
+          </S>
         </div>
       </div>
     </section>
   );
 }
 
-// ─── Pricing ───
+// ─── Pricing — clean, not boxy ───
 function Pricing() {
   const tiers = [
     {
-      name: 'Bazë',
+      name: 'Landing Page',
       price: '150',
-      desc: 'Perfekte për biznese të vogla që duan prezencë online.',
-      features: [
-        'Faqe njëfaqëshe (landing page)',
-        'Dizajn modern dhe responsive',
-        'Formular kontakti',
-        'Harta Google Maps',
-        'Link WhatsApp',
-        'Gati brenda 2-3 ditëve',
-      ],
-      popular: false,
+      time: '2-3 ditë',
+      desc: 'Një faqe, gjithçka në ekran.',
+      features: ['Dizajn modern, responsive', 'Seksion shërbimesh', 'Formular kontakti + WhatsApp', 'Harta Google Maps', 'Domain .al (ju e blini, ~15€/vit)'],
+      note: 'Perfekte për restorante, sallone, klinika',
     },
     {
-      name: 'Profesionale',
+      name: 'Faqe Biznesi',
       price: '300',
-      desc: 'Për biznese që duan faqe të plotë dhe profesionale.',
-      features: [
-        '4-6 faqe të ndara',
-        'Dygjuhësh (Shqip + Anglisht)',
-        'SEO bazë (meta tags, sitemap)',
-        'Integrim me rrjetet sociale',
-        'Galeri fotografish',
-        'Gati brenda 5-7 ditëve',
-      ],
+      time: '5-7 ditë',
+      desc: 'Shumë faqe, prezencë e plotë.',
+      features: ['4-6 faqe të ndara', 'Dygjuhësh (Shqip + Anglisht)', 'Galeri fotografish', 'SEO bazë + Google Business', 'Integrim rrjetesh sociale'],
+      note: 'Për biznese që duan faqe serioze',
       popular: true,
     },
     {
-      name: 'Premium',
+      name: 'Aplikacion',
       price: '500+',
-      desc: 'Aplikacion i plotë me funksionalitet të avancuar.',
-      features: [
-        'Aplikacion i plotë web',
-        'Panel administrimi',
-        'Databazë dhe backend',
-        'Sistem rezervimesh ose porosish',
-        'Funksionalitet i personalizuar',
-        'Gati brenda 2-4 javëve',
-      ],
-      popular: false,
+      time: '2-4 javë',
+      desc: 'Gjithçka custom.',
+      features: ['Panel administrimi', 'Databazë + backend', 'Sistem porosish ose rezervimesh', 'Funksionalitet i personalizuar', 'Suport teknik pas lansimit'],
+      note: 'Dyqane online, platforma, booking',
     },
   ];
 
   return (
-    <section id="pricing" className="py-20 md:py-28">
-      <div className="max-w-6xl mx-auto px-5">
-        <S><h2 className="text-3xl md:text-4xl font-bold text-center mb-4">Çmimet</h2></S>
-        <S delay={0.1}><p className="text-slate-400 text-center max-w-xl mx-auto mb-12">Çmime transparente, pa surpriza. Hostimi është gjithmonë FALAS.</p></S>
-        <div className="grid md:grid-cols-3 gap-5">
-          {tiers.map((tier, i) => (
-            <S key={i} delay={i * 0.1}>
-              <div className={`relative rounded-2xl p-6 border transition-colors ${
-                tier.popular
-                  ? 'bg-blue/5 border-blue/30 shadow-lg shadow-blue/5'
-                  : 'bg-white/[0.03] border-white/5 hover:border-white/10'
+    <section id="pricing" className="py-20 md:py-32 border-t border-white/[0.03]">
+      <div className="max-w-5xl mx-auto px-5">
+        <S>
+          <p className="text-white/20 text-xs tracking-widest uppercase mb-3">Çmimet</p>
+          <h2 className="text-2xl md:text-3xl font-bold mb-2">Çmime të qarta, pa surpriza.</h2>
+          <p className="text-white/30 text-sm mb-12">50% paradhënie, 50% pas lansimit. Transfer bankar ose cash.</p>
+        </S>
+
+        <div className="grid md:grid-cols-3 gap-4">
+          {tiers.map((t, i) => (
+            <S key={i} delay={i * 0.08}>
+              <div className={`relative p-5 md:p-6 rounded-xl border transition-all h-full flex flex-col ${
+                t.popular ? 'border-emerald-500/20 bg-emerald-500/[0.03]' : 'border-white/[0.04] bg-white/[0.015]'
               }`}>
-                {tier.popular && (
-                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-blue text-white text-xs font-semibold px-3 py-1 rounded-full">
-                    Më i popullarizuar
+                {t.popular && <div className="absolute -top-2.5 right-4 text-[10px] bg-emerald-500/20 text-emerald-400 px-2.5 py-0.5 rounded-full font-medium">Rekomanduar</div>}
+                <div className="mb-4">
+                  <h3 className="font-semibold text-white/80 text-sm">{t.name}</h3>
+                  <div className="flex items-baseline gap-1 mt-2">
+                    <span className="text-3xl font-bold text-white/90">{t.price}</span>
+                    <span className="text-white/25 text-sm">€</span>
                   </div>
-                )}
-                <h3 className="text-xl font-bold mb-1">{tier.name}</h3>
-                <p className="text-slate-400 text-sm mb-4">{tier.desc}</p>
-                <div className="mb-5">
-                  <span className="text-4xl font-bold">{tier.price}</span>
-                  <span className="text-slate-400 text-lg ml-1">€</span>
+                  <p className="text-xs text-white/20 mt-1">{t.time} &middot; {t.desc}</p>
                 </div>
-                <ul className="space-y-2.5 mb-6">
-                  {tier.features.map((f, j) => (
-                    <li key={j} className="flex items-start gap-2 text-sm text-slate-300">
-                      <CheckCircle size={16} className="text-blue mt-0.5 shrink-0" />
-                      {f}
+
+                <ul className="space-y-2 mb-5 flex-1">
+                  {t.features.map((f, j) => (
+                    <li key={j} className="flex items-start gap-2 text-[13px] text-white/35">
+                      <Minus size={12} className="text-white/15 mt-1 shrink-0" /> {f}
                     </li>
                   ))}
                 </ul>
+
+                <p className="text-[11px] text-white/15 mb-4 italic">{t.note}</p>
+
                 <a href={WA_LINK} target="_blank" rel="noopener noreferrer"
-                  className={`flex items-center justify-center gap-2 w-full py-3 rounded-xl font-medium text-sm transition-all ${
-                    tier.popular
-                      ? 'bg-blue hover:bg-blue-dark text-white'
-                      : 'bg-white/5 hover:bg-white/10 border border-white/10 text-white'
+                  className={`flex items-center justify-center gap-2 w-full py-2.5 rounded-lg text-[13px] font-medium transition-all ${
+                    t.popular
+                      ? 'bg-emerald-500 hover:bg-emerald-400 text-white'
+                      : 'bg-white/5 hover:bg-white/10 text-white/60'
                   }`}>
-                  <MessageCircle size={16} /> Porosit tani
+                  <MessageCircle size={14} /> Porosit
                 </a>
               </div>
             </S>
           ))}
         </div>
+
+        <S delay={0.3}>
+          <p className="text-center text-[13px] text-white/15 mt-8">
+            Mirëmbajtje mujore: 30€/muaj (ndryshime, përditësime, suport). Opsionale.
+          </p>
+        </S>
       </div>
     </section>
   );
 }
 
-// ─── How It Works ───
+// ─── Process — minimal horizontal ───
 function Process() {
   const steps = [
-    { num: '01', icon: MessageCircle, title: 'Na kontaktoni', desc: 'Na tregoni për biznesin tuaj — çfarë bëni, çfarë doni, çfarë ju pëlqen.' },
-    { num: '02', icon: Palette, title: 'Dizajni', desc: 'Ne krijojmë dizajnin e faqes sipas nevojave tuaja. Ju shikoni dhe jepni mendim.' },
-    { num: '03', icon: FileCheck, title: 'Aprovimi', desc: 'Bëjmë ndryshimet finale sipas sugjerimeve tuaja derisa të jeni plotësisht të kënaqur.' },
-    { num: '04', icon: Rocket, title: 'Lansimi', desc: 'Publikojmë faqen tuaj online. Biznesi juaj tani ka prezencë profesionale në internet.' },
+    { num: '1', title: 'Na shkruani', desc: 'Tregoni çfarë bën biznesi juaj.' },
+    { num: '2', title: 'Dizajni', desc: 'Ne krijojmë faqen, ju jepni mendim.' },
+    { num: '3', title: 'Ndryshime', desc: 'Rregullojmë derisa t\'ju pëlqejë.' },
+    { num: '4', title: 'Live', desc: 'Faqja publikohet. Gati.' },
   ];
 
   return (
-    <section className="py-20 md:py-28 bg-navy-800/50">
-      <div className="max-w-6xl mx-auto px-5">
-        <S><h2 className="text-3xl md:text-4xl font-bold text-center mb-4">Si funksionon?</h2></S>
-        <S delay={0.1}><p className="text-slate-400 text-center max-w-xl mx-auto mb-12">Procesi është i thjeshtë dhe i shpejtë. Nga ideja tek faqja live brenda ditëve.</p></S>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+    <section className="py-20 md:py-28 border-t border-white/[0.03]">
+      <div className="max-w-5xl mx-auto px-5">
+        <S>
+          <p className="text-white/20 text-xs tracking-widest uppercase mb-3">Procesi</p>
+          <h2 className="text-2xl md:text-3xl font-bold mb-10">Nga mesazhi i parë tek faqja live.</h2>
+        </S>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-4">
           {steps.map((s, i) => (
             <S key={i} delay={i * 0.1}>
-              <div className="text-center">
-                <div className="text-5xl font-bold text-white/5 mb-3">{s.num}</div>
-                <div className="w-12 h-12 bg-blue/10 rounded-xl flex items-center justify-center mx-auto mb-4">
-                  <s.icon size={22} className="text-blue" />
-                </div>
-                <h3 className="font-semibold mb-2">{s.title}</h3>
-                <p className="text-slate-400 text-sm leading-relaxed">{s.desc}</p>
+              <div>
+                <span className="text-3xl md:text-4xl font-bold text-white/[0.04]">{s.num}</span>
+                <h3 className="text-sm font-medium text-white/60 mt-1">{s.title}</h3>
+                <p className="text-xs text-white/25 mt-1 leading-relaxed">{s.desc}</p>
               </div>
             </S>
           ))}
@@ -394,44 +324,39 @@ function Process() {
   );
 }
 
-// ─── FAQ ───
+// ─── FAQ — simple ───
 function FAQ() {
   const [openIdx, setOpenIdx] = useState(null);
   const items = [
-    { q: 'Sa kushton hostimi?', a: 'Hostimi është FALAS. Faqja juaj hostohet në servera Cloudflare pa kosto mujore. Paguani vetëm domainën (~15€/vit).' },
-    { q: 'Sa kohë duhet për të bërë faqen?', a: 'Faqe landing: 2-3 ditë pune. Faqe biznesi me shumë faqe: 5-7 ditë. Aplikacion i plotë web: 2-4 javë.' },
-    { q: 'A mund ta ndryshoj vetë përmbajtjen?', a: 'Po, ju mësojmë si ta bëni vetë, ose e bëjmë ne me paketën e mirëmbajtjes (30€/muaj).' },
-    { q: 'A duhet domain .al?', a: 'Rekomandojmë domain .al (~15€/vit) por mund të përdorni edhe .com. Ju ndihmojmë me regjistrimin dhe konfigurimin.' },
-    { q: 'Si paguaj?', a: '50% paradhënie para fillimit, 50% pas lansimit të faqes. Pranojmë transfer bankar ose cash.' },
-    { q: 'A përfshihet logo dhe fotografi?', a: 'Dizajni i logos është shërbim shtesë (+50-100€). Për fotografi, rekomandojmë një fotograf profesional ose përdorim foto tuajat.' },
+    ['Sa kushton hostimi?', 'Zero. Falas. Faqja hostohet në Cloudflare pa kosto mujore. Paguani vetëm domainën — rreth 15€ në vit për .al.'],
+    ['Sa kohë duhet?', 'Faqe landing: 2-3 ditë. Faqe biznesi: rreth 1 javë. Aplikacion: 2-4 javë. Varet nga kompleksiteti dhe sa shpejt dërgoni materialin.'],
+    ['A mund ta ndryshoj vetë?', 'Po, ju mësoj si ta bëni. Ose e bëj unë me mirëmbajtjen mujore (30€/muaj).'],
+    ['Po domain-in?', 'Ju ndihmoj ta regjistroni. Domain .al kushton ~15€/vit. Mund të përdorni edhe .com.'],
+    ['Si paguaj?', '50% para fillimit, 50% kur faqja të jetë gati. Transfer bankar ose cash.'],
+    ['Çfarë ju duhet nga unë?', 'Logo (nëse keni), foto, tekste, dhe ngjyrat që ju pëlqejnë. Nëse s\'keni logo, e bëjmë edhe atë (+50-100€).'],
   ];
 
   return (
-    <section id="faq" className="py-20 md:py-28">
-      <div className="max-w-3xl mx-auto px-5">
-        <S><h2 className="text-3xl md:text-4xl font-bold text-center mb-4">Pyetje të shpeshta</h2></S>
-        <S delay={0.1}><p className="text-slate-400 text-center mb-12">Gjithçka që doni të dini para se të filloni.</p></S>
-        <div className="space-y-3">
-          {items.map((item, i) => (
-            <S key={i} delay={i * 0.05}>
-              <div className="bg-white/[0.03] border border-white/5 rounded-2xl overflow-hidden">
-                <button
-                  onClick={() => setOpenIdx(openIdx === i ? null : i)}
-                  className="w-full flex items-center justify-between px-5 py-4 text-left"
-                >
-                  <span className="font-medium text-sm pr-4">{item.q}</span>
-                  {openIdx === i ? <ChevronUp size={18} className="text-slate-400 shrink-0" /> : <ChevronDown size={18} className="text-slate-400 shrink-0" />}
+    <section id="faq" className="py-20 md:py-32 border-t border-white/[0.03]">
+      <div className="max-w-2xl mx-auto px-5">
+        <S>
+          <p className="text-white/20 text-xs tracking-widest uppercase mb-3">Pyetje</p>
+          <h2 className="text-2xl md:text-3xl font-bold mb-10">Gjëra që pyesin të gjithë.</h2>
+        </S>
+        <div className="space-y-1">
+          {items.map(([q, a], i) => (
+            <S key={i} delay={i * 0.03}>
+              <div className="border-b border-white/[0.04]">
+                <button onClick={() => setOpenIdx(openIdx === i ? null : i)}
+                  className="w-full flex items-center justify-between py-4 text-left group">
+                  <span className="text-[14px] text-white/50 group-hover:text-white/70 transition-colors pr-4">{q}</span>
+                  <ChevronDown size={15} className={`text-white/15 shrink-0 transition-transform ${openIdx === i ? 'rotate-180' : ''}`} />
                 </button>
                 <AnimatePresence>
                   {openIdx === i && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: 'auto', opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.2 }}
-                      className="overflow-hidden"
-                    >
-                      <p className="px-5 pb-4 text-sm text-slate-400 leading-relaxed">{item.a}</p>
+                    <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.2 }} className="overflow-hidden">
+                      <p className="pb-4 text-[13px] text-white/25 leading-relaxed">{a}</p>
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -444,25 +369,34 @@ function FAQ() {
   );
 }
 
-// ─── CTA ───
-function CTA() {
+// ─── Contact / CTA ───
+function Contact() {
   return (
-    <section className="py-20 md:py-28 bg-navy-800/50">
-      <div className="max-w-3xl mx-auto px-5 text-center">
+    <section className="py-20 md:py-32 border-t border-white/[0.03]">
+      <div className="max-w-5xl mx-auto px-5">
         <S>
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Gati për të filluar?</h2>
-          <p className="text-slate-400 text-lg mb-8 max-w-xl mx-auto">
-            Na kontaktoni sot dhe brenda 3 ditëve biznesi juaj do të ketë faqe interneti profesionale.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <a href={WA_LINK} target="_blank" rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 bg-green-wa hover:bg-green-wa-dark text-white font-semibold px-8 py-4 rounded-xl transition-all hover:scale-[1.02] shadow-lg shadow-green-wa/20 text-lg">
-              <MessageCircle size={22} /> WhatsApp
-            </a>
-            <a href={`mailto:${EMAIL}`}
-              className="flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 border border-white/10 text-white font-medium px-8 py-4 rounded-xl transition-all text-lg">
-              <Mail size={22} /> Email
-            </a>
+          <div className="md:flex md:items-end md:justify-between gap-8">
+            <div className="mb-8 md:mb-0">
+              <p className="text-white/20 text-xs tracking-widest uppercase mb-3">Kontakt</p>
+              <h2 className="text-2xl md:text-4xl font-bold leading-tight mb-3">
+                Shkruaj, fol,<br />
+                <span className="text-white/20">ose thjesht thuaj përshëndetje.</span>
+              </h2>
+              <p className="text-white/30 text-sm max-w-sm">
+                Nuk ka presion. Tregoni për biznesin tuaj dhe unë ju them nëse mund t'ju ndihmoj.
+              </p>
+            </div>
+
+            <div className="flex flex-col gap-3">
+              <a href={WA_LINK} target="_blank" rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-white font-medium px-6 py-3 rounded-lg transition-all text-sm">
+                <MessageCircle size={16} /> WhatsApp
+              </a>
+              <a href={`mailto:${EMAIL}`}
+                className="inline-flex items-center gap-2 bg-white/5 hover:bg-white/10 text-white/50 hover:text-white/70 px-6 py-3 rounded-lg transition-all text-sm">
+                <Mail size={16} /> {EMAIL}
+              </a>
+            </div>
           </div>
         </S>
       </div>
@@ -473,75 +407,32 @@ function CTA() {
 // ─── Footer ───
 function Footer() {
   return (
-    <footer className="py-8 border-t border-white/5">
-      <div className="max-w-6xl mx-auto px-5 flex flex-col md:flex-row items-center justify-between gap-4">
-        <div className="text-sm text-slate-500">
-          &copy; {new Date().getFullYear()} WebFaqe. Të gjitha të drejtat e rezervuara.
-        </div>
-        <div className="flex items-center gap-4 text-sm text-slate-500">
-          <a href={`mailto:${EMAIL}`} className="hover:text-white transition-colors flex items-center gap-1.5">
-            <Mail size={14} /> {EMAIL}
-          </a>
-          <a href={WA_LINK} target="_blank" rel="noopener noreferrer" className="hover:text-green-wa transition-colors flex items-center gap-1.5">
-            <MessageCircle size={14} /> WhatsApp
-          </a>
-        </div>
+    <footer className="py-6 border-t border-white/[0.03]">
+      <div className="max-w-5xl mx-auto px-5 flex flex-col md:flex-row items-center justify-between gap-2 text-[12px] text-white/15">
+        <span>&copy; {new Date().getFullYear()} webfaqe</span>
+        <span>Tiranë, Shqipëri</span>
       </div>
     </footer>
   );
 }
 
-// ─── Floating WhatsApp Button ───
+// ─── Floating WhatsApp ───
 function FloatingWA() {
-  const [visible, setVisible] = useState(false);
-
+  const [show, setShow] = useState(false);
   useEffect(() => {
-    const h = () => setVisible(window.scrollY > 400);
+    const h = () => setShow(window.scrollY > 500);
     window.addEventListener('scroll', h);
     return () => window.removeEventListener('scroll', h);
   }, []);
 
   return (
     <AnimatePresence>
-      {visible && (
-        <motion.a
-          href={WA_LINK}
-          target="_blank"
-          rel="noopener noreferrer"
-          initial={{ scale: 0, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          exit={{ scale: 0, opacity: 0 }}
-          className="fixed bottom-5 right-5 z-40 w-14 h-14 bg-green-wa hover:bg-green-wa-dark rounded-full flex items-center justify-center shadow-lg shadow-green-wa/30 transition-colors"
-        >
-          <MessageCircle size={26} className="text-white" />
+      {show && (
+        <motion.a href={WA_LINK} target="_blank" rel="noopener noreferrer"
+          initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }}
+          className="fixed bottom-5 right-5 z-40 w-12 h-12 bg-emerald-500 hover:bg-emerald-400 rounded-full flex items-center justify-center shadow-lg shadow-emerald-500/20 transition-colors md:hidden">
+          <MessageCircle size={22} className="text-white" />
         </motion.a>
-      )}
-    </AnimatePresence>
-  );
-}
-
-// ─── Back to Top ───
-function BackToTop() {
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const h = () => setVisible(window.scrollY > 800);
-    window.addEventListener('scroll', h);
-    return () => window.removeEventListener('scroll', h);
-  }, []);
-
-  return (
-    <AnimatePresence>
-      {visible && (
-        <motion.button
-          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          initial={{ scale: 0, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          exit={{ scale: 0, opacity: 0 }}
-          className="fixed bottom-5 left-5 z-40 w-10 h-10 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm transition-colors"
-        >
-          <ArrowUp size={18} className="text-white" />
-        </motion.button>
       )}
     </AnimatePresence>
   );
@@ -553,16 +444,14 @@ export default function App() {
     <>
       <Navbar />
       <Hero />
-      <Problems />
-      <Portfolio />
-      <Services />
+      <Work />
+      <Why />
       <Pricing />
       <Process />
       <FAQ />
-      <CTA />
+      <Contact />
       <Footer />
       <FloatingWA />
-      <BackToTop />
     </>
   );
 }

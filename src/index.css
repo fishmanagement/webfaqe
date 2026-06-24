@@ -2,17 +2,6 @@
 
 @theme {
   --font-sans: 'DM Sans', sans-serif;
-  --color-navy: #0f172a;
-  --color-navy-light: #1e293b;
-  --color-navy-800: #172032;
-  --color-blue: #3b82f6;
-  --color-blue-dark: #2563eb;
-  --color-blue-light: #60a5fa;
-  --color-green-wa: #25D366;
-  --color-green-wa-dark: #1da851;
-  --color-slate-300: #cbd5e1;
-  --color-slate-400: #94a3b8;
-  --color-slate-500: #64748b;
 }
 
 html {
@@ -21,12 +10,12 @@ html {
 
 body {
   font-family: 'DM Sans', sans-serif;
-  background: var(--color-navy);
-  color: #f1f5f9;
+  background: #080c14;
+  color: #e2e8f0;
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background: var(--color-blue);
+  background: #10b981;
   color: white;
 }
