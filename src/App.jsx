@@ -7,80 +7,56 @@ import {
 const WA_LINK = 'https://wa.me/355XXXXXXXXX';
 const EMAIL = 'contact@faqedigitale.com';
 
-// ─── Reveal animation wrapper ───
+// ─── Reveal animation wrapper (GPU-friendly, no blur) ───
 function Reveal({ children, className = '', delay = 0 }) {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: '-80px' });
+  const inView = useInView(ref, { once: true, margin: '-60px' });
   return (
     <motion.div ref={ref}
-      initial={{ opacity: 0, y: 50, filter: 'blur(8px)' }}
-      animate={inView ? { opacity: 1, y: 0, filter: 'blur(0px)' } : {}}
-      transition={{ duration: 0.8, delay, ease: [0.25, 0.1, 0, 1] }}
-      className={className}>
+      initial={{ opacity: 0, y: 30 }}
+      animate={inView ? { opacity: 1, y: 0 } : {}}
+      transition={{ duration: 0.6, delay, ease: [0.33, 1, 0.68, 1] }}
+      className={className}
+      style={{ willChange: 'opacity, transform' }}>
       {children}
     </motion.div>
   );
 }
 
-// ─── Stagger text reveal ───
+// ─── Text reveal (simpler, smoother) ───
 function TextReveal({ text, className = '', delay = 0 }) {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: '-60px' });
-  const words = text.split(' ');
+  const inView = useInView(ref, { once: true, margin: '-40px' });
   return (
-    <span ref={ref} className={className}>
-      {words.map((word, i) => (
-        <span key={i} className="inline-block overflow-hidden mr-[0.3em]">
-          <motion.span className="inline-block"
-            initial={{ y: '110%', rotate: 3 }}
-            animate={inView ? { y: 0, rotate: 0 } : {}}
-            transition={{ duration: 0.6, delay: delay + i * 0.04, ease: [0.25, 0.1, 0, 1] }}>
-            {word}
-          </motion.span>
-        </span>
-      ))}
-    </span>
+    <motion.span ref={ref} className={className}
+      initial={{ opacity: 0, y: 20 }}
+      animate={inView ? { opacity: 1, y: 0 } : {}}
+      transition={{ duration: 0.7, delay, ease: [0.33, 1, 0.68, 1] }}
+      style={{ display: 'inline-block', willChange: 'opacity, transform' }}>
+      {text}
+    </motion.span>
   );
 }
 
-// ─── Marquee ───
-function Marquee({ items, speed = 30 }) {
+// ─── Marquee (CSS-driven, no JS animation) ───
+function Marquee({ items }) {
+  const content = [...items, ...items, ...items].map((item, i) => (
+    <span key={i} className="mx-6 md:mx-10 text-white/[0.06] text-6xl md:text-8xl font-bold select-none tracking-tight">{item}</span>
+  ));
   return (
     <div className="overflow-hidden whitespace-nowrap">
-      <motion.div className="inline-flex"
-        animate={{ x: ['0%', '-50%'] }}
-        transition={{ duration: speed, repeat: Infinity, ease: 'linear' }}>
-        {[...items, ...items].map((item, i) => (
-          <span key={i} className="mx-6 md:mx-10 text-white/[0.06] text-6xl md:text-8xl font-bold select-none tracking-tight">
-            {item}
-          </span>
-        ))}
-      </motion.div>
+      <div className="inline-flex marquee-track">{content}</div>
     </div>
   );
 }
 
-// ─── Magnetic button ───
+// ─── Simple hover-lift link ───
 function MagButton({ children, href, className = '' }) {
-  const ref = useRef(null);
-  const [pos, setPos] = useState({ x: 0, y: 0 });
-
-  const handleMouse = (e) => {
-    const rect = ref.current?.getBoundingClientRect();
-    if (!rect) return;
-    const x = (e.clientX - rect.left - rect.width / 2) * 0.15;
-    const y = (e.clientY - rect.top - rect.height / 2) * 0.15;
-    setPos({ x, y });
-  };
-
   return (
-    <motion.a ref={ref} href={href} target="_blank" rel="noopener noreferrer"
-      onMouseMove={handleMouse} onMouseLeave={() => setPos({ x: 0, y: 0 })}
-      animate={{ x: pos.x, y: pos.y }}
-      transition={{ type: 'spring', stiffness: 200, damping: 15 }}
-      className={className}>
+    <a href={href} target={href?.startsWith('mailto') ? undefined : '_blank'} rel="noopener noreferrer"
+      className={`transition-transform duration-200 hover:translate-y-[-2px] ${className}`}>
       {children}
-    </motion.a>
+    </a>
   );
 }
 
@@ -459,10 +435,9 @@ function FAQ() {
                 <button onClick={() => setOpenIdx(openIdx === i ? null : i)}
                   className="w-full flex items-center justify-between py-5 text-left group">
                   <span className="text-[14px] text-white/40 group-hover:text-white/70 transition-colors pr-4 font-light">{q}</span>
-                  <motion.div animate={{ rotate: openIdx === i ? 45 : 0 }} transition={{ duration: 0.2 }}
-                    className="w-6 h-6 rounded-full border border-white/[0.06] flex items-center justify-center shrink-0">
+                  <div className={`w-6 h-6 rounded-full border border-white/[0.06] flex items-center justify-center shrink-0 transition-transform duration-200 ${openIdx === i ? 'rotate-45' : ''}`}>
                     <span className="text-white/20 text-sm leading-none">+</span>
-                  </motion.div>
+                  </div>
                 </button>
                 <AnimatePresence>
                   {openIdx === i && (
